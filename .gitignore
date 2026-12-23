@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.venv/
+
+# Medical imaging & local checkpoints
+*.nii
+*.nii.gz
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.h5
+models/
+data/
+.cache/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env

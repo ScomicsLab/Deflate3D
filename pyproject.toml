@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deflate3d"
+version = "1.0.0"
+description = "Adapting pretrained 3D segmentation networks to thick-slice MRI without retraining"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Yuxuan Jiang", email = "jiangyuxuan0208@163.com"},
+    {name = "Yiqun Dong", email = "yiqun_dong@i.smu.edu.cn"},
+    {name = "Xuancheng Zhou", email = "zhouxuancheng04@163.com"},
+    {name = "Yuming Chen", email = "AIT2409004@xmu.edu.my"},
+    {name = "Hao Chi", email = "chihao@hawaii.edu"},
+]
+keywords = ["medical-image-analysis", "mri", "3d-segmentation", "anisotropic", "training-free", "nnunet", "pytorch"]
+dependencies = [
+    "torch>=2.1.0",
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+    "nibabel>=5.0.0",
+    "safetensors>=0.4.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0.0"]
+
+[project.urls]
+Homepage = "https://github.com/ScomicsLab/Deflate3D"
+Repository = "https://github.com/ScomicsLab/Deflate3D"
+
+[project.scripts]
+deflate3d-predict = "scripts.commands.Deflate3D_predict:main"
+
+[tool.setuptools.packages.find]
+include = ["deflate3d*", "scripts*"]

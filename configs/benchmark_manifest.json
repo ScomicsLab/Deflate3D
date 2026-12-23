@@ -1,0 +1,68 @@
+{
+  "paper_title": "Deflate3D: Adapting pretrained 3D segmentation networks to thick-slice MRI without retraining",
+  "target_journal": "Medical Image Analysis",
+  "official_pretrained_checkpoints": {
+    "nnunet_heart": {
+      "huggingface_repo": "MIC-DKFZ/nnUNet_msd-heart",
+      "configuration": "3d_fullres",
+      "architecture": "PlainConvUNet",
+      "n_stages": 6,
+      "features_per_stage": [32, 64, 128, 256, 320, 320],
+      "strides": [[1, 1, 1], [2, 2, 2], [2, 2, 2], [2, 2, 2], [2, 2, 2], [1, 2, 2]],
+      "patch_size_dhw": [80, 192, 160],
+      "training_spacing_mm": [1.37, 1.25, 1.25],
+      "num_classes": 2,
+      "use_mask_for_norm": true,
+      "folds": [0, 1, 2, 3, 4]
+    },
+    "nnunet_hippocampus": {
+      "huggingface_repo": "MIC-DKFZ/nnUNet_msd-hippocampus",
+      "configuration": "3d_fullres",
+      "architecture": "PlainConvUNet",
+      "n_stages": 4,
+      "features_per_stage": [32, 64, 128, 256],
+      "strides": [[1, 1, 1], [2, 2, 2], [2, 2, 2], [2, 2, 2]],
+      "patch_size_dhw": [40, 56, 40],
+      "training_spacing_mm": [1.0, 1.0, 1.0],
+      "num_classes": 3,
+      "use_mask_for_norm": false,
+      "folds": [0, 1, 2, 3, 4]
+    }
+  },
+  "public_benchmarks": {
+    "BraTS2021_FLAIR": {
+      "task": "Whole-tumor segmentation",
+      "s0_mm": 1.0,
+      "splits": {"train": 60, "val": 12, "test": 52}
+    },
+    "MSD_Task02_Heart": {
+      "task": "Left atrium segmentation",
+      "s0_mm": 1.37,
+      "evaluation": "5-fold patient-level CV (N=20)"
+    },
+    "MSD_Task04_Hippocampus": {
+      "task": "Anterior & posterior hippocampus segmentation",
+      "s0_mm": 1.0,
+      "evaluation": "170 inferred bilateral clusters (260 volumes); 93 zero-overlap clusters (106 volumes) for official checkpoints"
+    },
+    "ACDC_Clinical_10mm": {
+      "task": "Short-axis cine RV/MYO/LV segmentation and LVEF/LVEDV biomarkers",
+      "source_spacing_mm": 5.0,
+      "target_spacing_mm": 10.0,
+      "source_patients": 21,
+      "excluded_intermediate_patients": 2,
+      "unseen_test_patients": 127,
+      "unseen_test_volumes": 254
+    }
+  },
+  "controlled_training_config": {
+    "architectures": ["ResUNet3D", "PlainConvUNet3D"],
+    "normalizations": ["InstanceNorm3d", "GroupNorm3d(8)", "BatchNorm3d"],
+    "channels": [32, 64, 128, 256, 320],
+    "loss": "0.5 * CrossEntropy + 0.5 * SoftDice",
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "seeds": [42, 43, 44]
+  }
+}
